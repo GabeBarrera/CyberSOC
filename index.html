@@ -6,10 +6,11 @@
 <title>CyberSOC // All-Domain Operations</title>
 <meta name="description" content="CyberSOC &#x2014; mobile cyber deck and SOC operations console." />
 
-<!-- Favicon + PWA -->
-<link rel="icon" type="image/png" href="assets/favicon/favicon.png" />
-<link rel="shortcut icon" type="image/png" href="assets/favicon/favicon.png" />
-<link rel="apple-touch-icon" href="assets/favicon/favicon.png" />
+<!-- Favicon + PWA — cyber-green shield. The tab icon is re-tinted to the
+     chosen accent at runtime (setFavicon); these files are the green defaults. -->
+<link rel="icon" id="favicon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
 <link rel="manifest" href="assets/favicon/manifest.json" />
 <meta name="theme-color" content="#0a0608" />
 <!-- iOS standalone (Add to Home Screen) -->
@@ -167,7 +168,11 @@ body { position: relative; }
   box-shadow: 0 1px 0 rgba(var(--accent-rgb),0.08), 0 8px 24px rgba(0,0,0,0.6);
 }
 .brand { display: flex; align-items: baseline; gap: 9px; }
-.brand-glyph { color: var(--accent); font-size: 13px; transform: translateY(1px); text-shadow: 0 0 10px var(--accent-glow); }
+.brand { align-items: center; }
+.brand-glyph { color: var(--accent); display: inline-flex; width: 24px; height: 24px; flex: 0 0 auto; filter: drop-shadow(0 0 5px var(--accent-glow)); }
+.brand-shield { width: 100%; height: 100%; display: block; }
+.brand-shield .brand-pads { fill: var(--bg); }
+:root.perf-mode .brand-glyph { filter: none; }
 .brand-name { font-family: var(--sans); font-weight: 700; font-size: 16px; letter-spacing: .5px; }
 .brand-accent { color: var(--accent); }
 .brand-sub { font-family: var(--mono); font-size: 9px; letter-spacing: 2.5px; color: var(--txt-dim); border-left: 1px solid var(--line); padding-left: 9px; }
@@ -1037,7 +1042,7 @@ a, button, summary, label, select, [role="button"], [onclick],
 <!-- ===================== TOP NAV ===================== -->
 <header class="topnav">
   <div class="brand">
-    <span class="brand-glyph">&#x25C6;</span>
+    <span class="brand-glyph"><svg class="brand-shield" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5 L53 12.5 V29 C53 43.5 44.5 52.5 32 59 C19.5 52.5 11 43.5 11 29 V12.5 Z" fill="currentColor" fill-opacity="0.13" stroke-width="3.6"/><path d="M28.5 23 V19.5 L25 16 M35.5 23 V19.5 L39 16 M28.5 37 V40.5 L25 44 M35.5 37 V40.5 L39 44 M25 27 H18 M25 33 H21.5 L18 36.5 M39 27 H46 M39 33 H42.5 L46 36.5" stroke-width="2.2"/><rect x="25" y="23" width="14" height="14" rx="2" stroke-width="2.6"/><rect x="29.5" y="27.5" width="5" height="5" fill="currentColor" stroke="none"/><g class="brand-pads" stroke-width="1.8"><circle cx="24.4" cy="14.9" r="1.7"/><circle cx="39.6" cy="14.9" r="1.7"/><circle cx="24.4" cy="45.1" r="1.7"/><circle cx="39.6" cy="45.1" r="1.7"/><circle cx="16.6" cy="27" r="1.7"/><circle cx="16.9" cy="37.6" r="1.7"/><circle cx="47.4" cy="27" r="1.7"/><circle cx="47.1" cy="37.6" r="1.7"/></g></g></svg></span>
     <span class="brand-name">Cyber<span class="brand-accent">SOC</span></span>
     <span class="brand-sub">ALL-DOMAIN OPS</span>
   </div>
@@ -1616,6 +1621,38 @@ function clockTime(ts) {
   return mode === "local" ? d.toTimeString().slice(0, 8) : d.toISOString().slice(11, 19);
 }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
+/* The CyberSOC shield (same drawing as assets/favicon/*), in any colour.
+   Used to re-tint the browser-tab icon when the accent changes. */
+function shieldSvg(color) {
+  const c = color;
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">' +
+    '<rect width="64" height="64" fill="#000000"/>' +
+    '<g fill="none" stroke="' + c + '" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M32 5 L53 12.5 V29 C53 43.5 44.5 52.5 32 59 C19.5 52.5 11 43.5 11 29 V12.5 Z" fill="' + c + '" fill-opacity="0.13" stroke-width="3.2"/>' +
+    '<path d="M28.5 23 V19.5 L25 16 M35.5 23 V19.5 L39 16 M28.5 37 V40.5 L25 44 M35.5 37 V40.5 L39 44 M25 27 H18 M25 33 H21.5 L18 36.5 M39 27 H46 M39 33 H42.5 L46 36.5" stroke-width="1.9"/>' +
+    '<rect x="25" y="23" width="14" height="14" rx="2" stroke-width="2.3"/>' +
+    '<rect x="29.5" y="27.5" width="5" height="5" fill="' + c + '" stroke="none"/>' +
+    '<g fill="#000000" stroke-width="1.6"><circle cx="24.4" cy="14.9" r="1.7"/><circle cx="39.6" cy="14.9" r="1.7"/><circle cx="24.4" cy="45.1" r="1.7"/><circle cx="39.6" cy="45.1" r="1.7"/>' +
+    '<circle cx="16.6" cy="27" r="1.7"/><circle cx="16.9" cy="37.6" r="1.7"/><circle cx="47.4" cy="27" r="1.7"/><circle cx="47.1" cy="37.6" r="1.7"/></g></g></svg>';
+}
+/* Tab icon follows the accent: draw the shield to a PNG (works in every browser
+   that supports favicons; SVG favicons don't work everywhere). */
+function setFavicon(color) {
+  const link = document.getElementById("favicon");
+  if (!link || !color) return;
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = 64;
+      cv.getContext("2d").drawImage(img, 0, 0, 64, 64);
+      link.href = cv.toDataURL("image/png");
+      // drop the static SVG icon so browsers that prefer it don't keep showing green
+      document.querySelectorAll('link[rel="icon"][type="image/svg+xml"]').forEach((l) => l.remove());
+    } catch (e) { /* keep the static icon */ }
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(shieldSvg(color));
+}
 /* current theme accent, for map layers drawn by script (CSS uses var(--accent)) */
 function accentColor() { return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#39ff14"; }
 
@@ -6257,7 +6294,7 @@ function normalizeProfile(p) {
   function tickerDuration() { return (74 - state.tickerSpeed * 11) + "s"; }
 
   function applyTheme() { document.documentElement.dataset.theme = state.theme; if (window.Sitrep && window.Sitrep.setBasemap) window.Sitrep.setBasemap(state.theme); }
-  function applyAccent() { setTimeout(() => { if (window.Sitrep && window.Sitrep.repaintPins) window.Sitrep.repaintPins(); }, 0); const a = ACCENTS[state.accent] || ACCENTS.green; const s = document.documentElement.style; s.setProperty("--accent", a[0]); s.setProperty("--accent-dim", a[1]); s.setProperty("--accent-glow", a[2]); s.setProperty("--accent-rgb", a[3]); tintCursors(a[0]); }
+  function applyAccent() { setTimeout(() => { if (window.Sitrep && window.Sitrep.repaintPins) window.Sitrep.repaintPins(); }, 0); const a = ACCENTS[state.accent] || ACCENTS.green; const s = document.documentElement.style; s.setProperty("--accent", a[0]); s.setProperty("--accent-dim", a[1]); s.setProperty("--accent-glow", a[2]); s.setProperty("--accent-rgb", a[3]); tintCursors(a[0]); setFavicon(a[0]); }
   /* SVG cursors can't use CSS variables, so re-emit those rules in the current accent */
   let cursorCss = null;
   function tintCursors(hex) {

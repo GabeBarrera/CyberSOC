@@ -1,16 +1,16 @@
 {
   "name": "CyberSOC // All-Domain Operations",
   "short_name": "CyberSOC",
-  "description": "CyberSOC — mobile cyber deck and SOC operations console.",
+  "description": "CyberSOC \u2014 mobile cyber deck and SOC operations console.",
   "start_url": "../../index.html",
   "scope": "../../",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0608",
+  "background_color": "#030503",
   "theme_color": "#0a0608",
   "icons": [
     {
-      "src": "favicon.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
@@ -22,10 +22,16 @@
       "purpose": "any"
     },
     {
-      "src": "favicon.png",
+      "src": "icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
