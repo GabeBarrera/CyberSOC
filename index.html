@@ -53,7 +53,9 @@
 <style>
 /* ===================================================================
    CyberSOC \002014 modern minimalist cyberpunk SOC console
-   Base: near-black warm \0000B7 Accent: magenta #ff2d6f
+   Base: near-black warm \0000B7 Accent: cyber green #39ff14 (default; set in SETTINGS).
+    Every accent-tinted colour is built from --accent / --accent-dim / --accent-glow /
+    --accent-rgb, so changing the theme recolours borders, glows and the radar together.
    Status: green / amber / red \0000B7 Type: IBM Plex Mono + Sans
    =================================================================== */
 
@@ -62,12 +64,13 @@
   --bg-1:      #0e0a0d;
   --bg-2:      #130d11;
   --panel:     #100b0f;
-  --line:      rgba(255, 45, 111, 0.16);
-  --line-soft: rgba(255, 255, 255, 0.06);
+  --accent:      #39ff14;
+  --accent-dim:  #1a7a0d;
+  --accent-glow: rgba(57, 255, 20, 0.40);
+  --accent-rgb:  57, 255, 20;          /* same colour as --accent, for rgba(var(--accent-rgb), a) */
 
-  --accent:      #ff2d6f;
-  --accent-dim:  #7a1538;
-  --accent-glow: rgba(255, 45, 111, 0.45);
+  --line:      rgba(var(--accent-rgb), 0.16);   /* panel / section borders */
+  --line-soft: rgba(var(--accent-rgb), 0.08);   /* inner dividers */
 
   --txt:    #ece2e7;
   --txt-mut:#8d7f86;
@@ -92,8 +95,8 @@
   --bg-1:      #e2e5ec;
   --bg-2:      #d6dae3;
   --panel:     #f5f6f9;
-  --line:      rgba(255, 45, 111, 0.24);
-  --line-soft: rgba(26, 24, 34, 0.10);
+  --line:      rgba(var(--accent-rgb), 0.30);
+  --line-soft: rgba(var(--accent-rgb), 0.16);
   --txt:    #1a1822;
   --txt-mut:#585360;
   --txt-dim:#8c8794;
@@ -161,7 +164,7 @@ body { position: relative; }
   padding: 0 16px;
   background: linear-gradient(180deg, #120c10 0%, #0c080b 100%);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 1px 0 rgba(255,45,111,0.08), 0 8px 24px rgba(0,0,0,0.6);
+  box-shadow: 0 1px 0 rgba(var(--accent-rgb),0.08), 0 8px 24px rgba(0,0,0,0.6);
 }
 .brand { display: flex; align-items: baseline; gap: 9px; }
 .brand-glyph { color: var(--accent); font-size: 13px; transform: translateY(1px); text-shadow: 0 0 10px var(--accent-glow); }
@@ -245,28 +248,28 @@ body { position: relative; }
   left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(0deg);
   border-radius: 50%;
   background: conic-gradient(from 0deg,
-    rgba(255,45,111,0) 0deg,
-    rgba(255,45,111,0) 300deg,
-    rgba(255,45,111,0.02) 330deg,
-    rgba(255,45,111,0.14) 356deg,
-    rgba(255,45,111,0.55) 360deg);
+    rgba(var(--accent-rgb),0) 0deg,
+    rgba(var(--accent-rgb),0) 300deg,
+    rgba(var(--accent-rgb),0.02) 330deg,
+    rgba(var(--accent-rgb),0.14) 356deg,
+    rgba(var(--accent-rgb),0.55) 360deg);
   will-change: transform;
 }
 #radar-sweep::after {
   content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 50%;
-  background: linear-gradient(180deg, rgba(255,45,111,0) 0%, var(--accent) 100%);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb),0) 0%, var(--accent) 100%);
   transform-origin: bottom center; box-shadow: 0 0 6px var(--accent-glow);
 }
 #radar-rings { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); }
 .radar-ring {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
-  border: 1px solid rgba(255,45,111,0.10); border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb),0.10); border-radius: 50%;
 }
 /* operator "you are here" pin — a real Leaflet marker so it sits in the marker
    pane (below popups) and gets the .pin-wrap crosshair hover. */
 .home-pin {
   position: relative; width: 12px; height: 12px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 3px rgba(255,45,111,0.18), 0 0 16px var(--accent-glow);
+  background: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb),0.18), 0 0 16px var(--accent-glow);
 }
 .home-pin::before, .home-pin::after {
   content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
@@ -386,7 +389,7 @@ body { position: relative; }
 .alert-empty { text-align: center; color: var(--op); font-family: var(--mono); font-size: 11px; letter-spacing: 2px; margin-top: 40px; }
 .alert-actions { display: flex; gap: 6px; margin-top: 8px; }
 .alert-act { flex: 1; font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px; cursor: pointer; padding: 5px 0; background: var(--bg-1); color: var(--accent); border: 1px solid var(--line); border-radius: 2px; }
-.alert-act:hover { background: rgba(255,45,111,.1); }
+.alert-act:hover { background: rgba(var(--accent-rgb),.1); }
 .alert-act.danger { color: var(--out); }
 .alert-act.danger:hover { background: rgba(255,59,59,.1); }
 
@@ -449,14 +452,14 @@ body { position: relative; }
 .tm-IOC { border: 1.5px solid var(--deg); background: rgba(245,166,35,.26); box-shadow: 0 0 8px rgba(245,166,35,.5); }
 .tm-URL { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 12px solid #ff7a3d; background: none; filter: drop-shadow(0 0 5px rgba(255,122,61,.7)); }
 .tm-TOR { border-radius: 50%; border: 1.5px solid #9b6dff; background: rgba(155,109,255,.32); box-shadow: 0 0 8px rgba(155,109,255,.6); }
-.tm-RANSOM { position: relative; border: 1.5px solid var(--accent); background: rgba(255,45,111,.32); box-shadow: 0 0 6px rgba(255,45,111,.5); }
+.tm-RANSOM { position: relative; border: 1.5px solid var(--accent); background: rgba(var(--accent-rgb),.32); box-shadow: 0 0 6px rgba(var(--accent-rgb),.5); }
 /* pulse the glow via an opacity-animated pseudo-element (compositor-only) instead of animating box-shadow (per-frame repaint) */
-.tm-RANSOM::after { content: ""; position: absolute; inset: -1.5px; box-shadow: 0 0 15px rgba(255,45,111,.95); opacity: 0; pointer-events: none; animation: ransomPulse 1.6s ease-in-out infinite; }
+.tm-RANSOM::after { content: ""; position: absolute; inset: -1.5px; box-shadow: 0 0 15px rgba(var(--accent-rgb),.95); opacity: 0; pointer-events: none; animation: ransomPulse 1.6s ease-in-out infinite; }
 @keyframes ransomPulse { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
 :root.reduce-motion .tm-RANSOM::after { animation: none !important; opacity: 0; }
 .tm-AIR { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 13px solid #38d6ff; background: none; filter: drop-shadow(0 0 5px rgba(56,214,255,.75)); transform-origin: 50% 65%; }
 .tm-CISA { border: 1.5px solid #5b8def; background: rgba(91,141,239,.30); box-shadow: 0 0 8px rgba(91,141,239,.6); border-radius: 2px; }
-.tm-GROUP { border: 1.5px solid var(--accent); background: rgba(255,45,111,.28); box-shadow: 0 0 8px rgba(255,45,111,.55); border-radius: 3px; transform: rotate(45deg); }
+.tm-GROUP { border: 1.5px solid var(--accent); background: rgba(var(--accent-rgb),.28); box-shadow: 0 0 8px rgba(var(--accent-rgb),.55); border-radius: 3px; transform: rotate(45deg); }
 .tm-AZURE { border-radius: 50%; border: 1.5px solid var(--op); background: rgba(57,255,20,.26); box-shadow: 0 0 8px rgba(57,255,20,.5); }
 
 /* country-alert pins (analyst) — coloured by alert severity */
@@ -486,25 +489,26 @@ body { position: relative; }
 .pin-wrap:hover::after,
 .pin-wrap.pin-hot::before,
 .pin-wrap.pin-hot::after { opacity: 1; }
-.dossier-pin { width: 12px; height: 12px; border-radius: 50%; background: #ff2d6f; border: 2px solid #ff2d6f; box-shadow: 0 0 8px rgba(255,45,111,.75); }
+.dossier-pin { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--accent); box-shadow: 0 0 8px rgba(var(--accent-rgb),.75); }
 /* one-shot focus pulse ring dropped by focusOnPin — transform/opacity only */
-.pin-focus-ring { width: 12px; height: 12px; border: 2px solid #ff2d6f; border-radius: 50%; pointer-events: none; animation: pinFocus .5s linear forwards; }
+.pin-focus-ring { width: 12px; height: 12px; border: 2px solid var(--accent); border-radius: 50%; pointer-events: none; animation: pinFocus .5s linear forwards; }
 @keyframes pinFocus { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(7.7); opacity: 0; } }
 :root.reduce-motion .pin-focus-ring { animation: none !important; opacity: 0; }
 
-/* themed cursors — magenta-outlined pointer + lock-on reticle for clickables */
+/* themed cursors — accent-outlined pointer + lock-on reticle for clickables.
+   Drawn in the default accent (#39ff14); Settings re-tints them for other accents. */
 html, body, .leaflet-grab, .leaflet-container {
-  cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cpath%20d='M4%203V21L9.2%2016L12.7%2023L15.8%2021.6L12.3%2015H19Z'%20fill='%23120a0f'%20stroke='%23ff2d6f'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, default;
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cpath%20d='M4%203V21L9.2%2016L12.7%2023L15.8%2021.6L12.3%2015H19Z'%20fill='%23120a0f'%20stroke='%2339ff14'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, default;
 }
 :root[data-theme="light"] html, :root[data-theme="light"] body,
 :root[data-theme="light"] .leaflet-grab, :root[data-theme="light"] .leaflet-container {
-  cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cpath%20d='M4%203V21L9.2%2016L12.7%2023L15.8%2021.6L12.3%2015H19Z'%20fill='%23ffffff'%20stroke='%23ff2d6f'%20stroke-width='1.8'%20stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, default;
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cpath%20d='M4%203V21L9.2%2016L12.7%2023L15.8%2021.6L12.3%2015H19Z'%20fill='%23ffffff'%20stroke='%2339ff14'%20stroke-width='1.8'%20stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, default;
 }
 /* lock-on reticle for interactive elements */
 a, button, summary, label, select, [role="button"], [onclick],
 .af-chip, .atf-chip, .legend-row, .pull-tab, .alert-card.geo,
 .leaflet-interactive, .leaflet-marker-icon {
-  cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='30'%20height='30'%20viewBox='0%200%2030%2030'%3E%3Cg%20fill='none'%20stroke='%23120a0f'%20stroke-width='4'%20stroke-linecap='round'%3E%3Cpath%20d='M5%2010V5H10'/%3E%3Cpath%20d='M20%205H25V10'/%3E%3Cpath%20d='M25%2020V25H20'/%3E%3Cpath%20d='M10%2025H5V20'/%3E%3C/g%3E%3Cg%20fill='none'%20stroke='%23ff2d6f'%20stroke-width='2'%20stroke-linecap='round'%3E%3Cpath%20d='M5%2010V5H10'/%3E%3Cpath%20d='M20%205H25V10'/%3E%3Cpath%20d='M25%2020V25H20'/%3E%3Cpath%20d='M10%2025H5V20'/%3E%3C/g%3E%3Ccircle%20cx='15'%20cy='15'%20r='1.6'%20fill='%23ff2d6f'/%3E%3C/svg%3E") 15 15, pointer;
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='30'%20height='30'%20viewBox='0%200%2030%2030'%3E%3Cg%20fill='none'%20stroke='%23120a0f'%20stroke-width='4'%20stroke-linecap='round'%3E%3Cpath%20d='M5%2010V5H10'/%3E%3Cpath%20d='M20%205H25V10'/%3E%3Cpath%20d='M25%2020V25H20'/%3E%3Cpath%20d='M10%2025H5V20'/%3E%3C/g%3E%3Cg%20fill='none'%20stroke='%2339ff14'%20stroke-width='2'%20stroke-linecap='round'%3E%3Cpath%20d='M5%2010V5H10'/%3E%3Cpath%20d='M20%205H25V10'/%3E%3Cpath%20d='M25%2020V25H20'/%3E%3Cpath%20d='M10%2025H5V20'/%3E%3C/g%3E%3Ccircle%20cx='15'%20cy='15'%20r='1.6'%20fill='%2339ff14'/%3E%3C/svg%3E") 15 15, pointer;
 }
 
 /* SITREP map legend / layer toggles */
@@ -547,7 +551,7 @@ a, button, summary, label, select, [role="button"], [onclick],
 
 /* ===================== DOSSIER ===================== */
 #view-dossier { background:
-  radial-gradient(1200px 600px at 70% -10%, rgba(255,45,111,0.06), transparent 60%),
+  radial-gradient(1200px 600px at 70% -10%, rgba(var(--accent-rgb),0.06), transparent 60%),
   repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,0.012) 38px 39px),
   var(--bg); }
 
@@ -641,7 +645,7 @@ a, button, summary, label, select, [role="button"], [onclick],
 .roster-list { flex: 1; overflow-y: auto; }
 .roster-item { display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-bottom: 1px solid var(--line-soft); cursor: pointer; transition: background .14s; }
 .roster-item:hover { background: var(--bg-1); }
-.roster-item.active { background: rgba(255,45,111,0.08); border-left: 3px solid var(--accent); padding-left: 11px; }
+.roster-item.active { background: rgba(var(--accent-rgb),0.08); border-left: 3px solid var(--accent); padding-left: 11px; }
 .ri-thumb { width: 34px; height: 42px; flex-shrink: 0; border: 1px solid var(--line-soft); object-fit: cover; background: repeating-linear-gradient(45deg,#0c080b 0 6px,#110c10 6px 12px); filter: grayscale(.3); }
 .ri-thumb-org { display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-weight: 800; font-size: 12px; color: var(--txt-dim); }
 .ri-meta { min-width: 0; }
@@ -675,7 +679,7 @@ a, button, summary, label, select, [role="button"], [onclick],
 .ef-photo-frame .ef-silhouette { object-fit: cover; opacity: .9; }
 .ef-uploading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--accent); background: rgba(10,6,8,.6); }
 .ef-photo-btn { text-align: center; cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; padding: 9px; border: 1px solid var(--accent); color: var(--accent); }
-.ef-photo-btn:hover { background: rgba(255,45,111,.1); }
+.ef-photo-btn:hover { background: rgba(var(--accent-rgb),.1); }
 .ef-photo-clear { background: none; border: 1px solid var(--line-soft); color: var(--txt-dim); font-family: var(--mono); font-size: 10px; letter-spacing: 1px; padding: 7px; cursor: pointer; }
 .ef-fields { display: flex; flex-direction: column; gap: 12px; }
 .ef-fields label { display: flex; flex-direction: column; gap: 5px; font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px; color: var(--txt-dim); }
@@ -706,7 +710,7 @@ a, button, summary, label, select, [role="button"], [onclick],
 .ef-rels { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 14px; }
 .ef-rels-head { font-family: var(--mono); font-size: 10px; letter-spacing: 2px; color: var(--txt-dim); margin-bottom: 10px; }
 .ef-rels-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.rel-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--accent-dim); background: rgba(255,45,111,0.07); padding: 5px 6px 5px 10px; font-size: 12px; }
+.rel-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--accent-dim); background: rgba(var(--accent-rgb),0.07); padding: 5px 6px 5px 10px; font-size: 12px; }
 .rel-chip b { font-weight: 600; }
 .rel-chip button { background: none; border: none; color: var(--txt-mut); cursor: pointer; font-size: 11px; padding: 0 2px; }
 .rel-chip button:hover { color: var(--out); }
@@ -715,12 +719,12 @@ a, button, summary, label, select, [role="button"], [onclick],
 .ef-rel-results { position: absolute; top: 100%; left: 0; right: 0; z-index: 5; background: var(--bg-2); border: 1px solid var(--line); max-height: 180px; overflow-y: auto; display: none; }
 .rel-result { padding: 8px 10px; font-family: var(--mono); font-size: 11px; cursor: pointer; border-bottom: 1px solid var(--line-soft); }
 .rel-result span { color: var(--accent); }
-.rel-result:hover { background: rgba(255,45,111,0.1); }
+.rel-result:hover { background: rgba(var(--accent-rgb),0.1); }
 #ef-rel-add { padding: 8px 14px; white-space: nowrap; }
 
 /* ===================== LOG / DOCUMENTATION ===================== */
 #view-files { background:
-  radial-gradient(1100px 600px at 72% -10%, rgba(255,45,111,0.05), transparent 60%),
+  radial-gradient(1100px 600px at 72% -10%, rgba(var(--accent-rgb),0.05), transparent 60%),
   repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,0.012) 38px 39px),
   var(--bg); }
 .logtree-panel { z-index: 900; }
@@ -738,8 +742,8 @@ a, button, summary, label, select, [role="button"], [onclick],
   transition: background .12s, border-color .12s;
 }
 .lt-row:hover { background: var(--bg-1); }
-.lt-row.active { background: rgba(255,45,111,0.10); border-color: var(--accent-dim); }
-.lt-row.drop-target { border-color: var(--accent); background: rgba(255,45,111,0.14); }
+.lt-row.active { background: rgba(var(--accent-rgb),0.10); border-color: var(--accent-dim); }
+.lt-row.drop-target { border-color: var(--accent); background: rgba(var(--accent-rgb),0.14); }
 .lt-row.dragging { opacity: .4; }
 .lt-caret { width: 12px; flex-shrink: 0; color: var(--txt-mut); font-size: 9px; text-align: center; transition: transform .15s; }
 .lt-caret.collapsed { transform: rotate(-90deg); }
@@ -758,7 +762,7 @@ a, button, summary, label, select, [role="button"], [onclick],
 .logpost-title { font-family: var(--sans); font-weight: 700; font-size: 34px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.5px; text-wrap: balance; }
 .logpost-sub { font-family: var(--sans); font-size: 16px; color: var(--txt-mut); margin: 0 0 16px; line-height: 1.5; }
 .logpost-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
-.logpost-tag { font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px; padding: 3px 9px; border: 1px solid var(--accent-dim); color: var(--accent); background: rgba(255,45,111,0.06); }
+.logpost-tag { font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px; padding: 3px 9px; border: 1px solid var(--accent-dim); color: var(--accent); background: rgba(var(--accent-rgb),0.06); }
 .logpost-date { font-family: var(--mono); font-size: 9px; letter-spacing: 1px; color: var(--txt-dim); margin-left: auto; }
 .logpost-actions { display: flex; gap: 10px; margin: 20px 0 26px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .logpost-actions .btn-ghost { padding: 8px 16px; font-size: 11px; }
@@ -771,7 +775,7 @@ a, button, summary, label, select, [role="button"], [onclick],
 .logpost-body li { margin-bottom: 5px; }
 .logpost-body a { color: var(--accent); text-decoration: underline; }
 .logpost-body img { max-width: 100%; height: auto; border: 1px solid var(--line); margin: 8px 0; display: block; }
-.logpost-body blockquote { margin: 18px 0; padding: 12px 20px; border-left: 3px solid var(--accent); background: rgba(255,45,111,0.05); font-size: 18px; font-style: italic; color: var(--txt); }
+.logpost-body blockquote { margin: 18px 0; padding: 12px 20px; border-left: 3px solid var(--accent); background: rgba(var(--accent-rgb),0.05); font-size: 18px; font-style: italic; color: var(--txt); }
 .logpost-body pre { background: #07050a; border: 1px solid var(--line); border-left: 3px solid var(--op); padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.55; color: #c8f7d8; margin: 0 0 16px; }
 .logpost-body code { font-family: var(--mono); font-size: 13px; background: var(--bg-2); padding: 1px 5px; border-radius: 2px; color: var(--accent); }
 .logpost-body pre code { background: none; padding: 0; color: inherit; }
@@ -821,14 +825,14 @@ a, button, summary, label, select, [role="button"], [onclick],
 .rte-editor h1 { font-size: 24px; margin: 16px 0 8px; }
 .rte-editor h2 { font-size: 19px; margin: 14px 0 7px; }
 .rte-editor h3 { font-size: 16px; letter-spacing: 1px; text-transform: uppercase; color: var(--txt-mut); margin: 12px 0 6px; }
-.rte-editor blockquote { margin: 12px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: rgba(255,45,111,0.05); font-style: italic; }
+.rte-editor blockquote { margin: 12px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: rgba(var(--accent-rgb),0.05); font-style: italic; }
 .rte-editor pre { background: #07050a; border: 1px solid var(--line); border-left: 3px solid var(--op); padding: 12px 14px; font-family: var(--mono); font-size: 13px; color: #c8f7d8; overflow-x: auto; }
 .rte-editor img { max-width: 100%; border: 1px solid var(--line); }
 .rte-editor ul, .rte-editor ol { padding-left: 26px; }
 
 /* ===================== SETTINGS ===================== */
 #view-settings { overflow-y: auto; background:
-  radial-gradient(1100px 560px at 50% -8%, rgba(255,45,111,0.05), transparent 60%), var(--bg); }
+  radial-gradient(1100px 560px at 50% -8%, rgba(var(--accent-rgb),0.05), transparent 60%), var(--bg); }
 .settings-wrap { max-width: 760px; margin: 0 auto; padding: 34px 24px 70px; }
 .settings-title { font-family: var(--mono); font-size: 22px; letter-spacing: 6px; color: var(--accent); margin: 0 0 4px; }
 .settings-sub { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--txt-dim); margin-bottom: 26px; }
@@ -844,7 +848,7 @@ a, button, summary, label, select, [role="button"], [onclick],
 
 .toggle { width: 48px; height: 25px; border: 1px solid var(--line); background: var(--bg-2); position: relative; cursor: pointer; transition: background .2s, border-color .2s; }
 .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 19px; height: 19px; background: var(--txt-mut); transition: transform .2s, background .2s; }
-.toggle.on { border-color: var(--accent); background: rgba(255,45,111,0.16); }
+.toggle.on { border-color: var(--accent); background: rgba(var(--accent-rgb),0.16); }
 .toggle.on::after { transform: translateX(23px); background: var(--accent); box-shadow: 0 0 9px var(--accent-glow); }
 
 .segmented { display: flex; border: 1px solid var(--line); }
@@ -873,7 +877,7 @@ a, button, summary, label, select, [role="button"], [onclick],
 .wv-actions .btn-ghost { padding: 8px 14px; font-size: 11px; }
 .webview-canvas { position: relative; flex: 1; overflow: hidden;
   background:
-    radial-gradient(900px 500px at 50% 40%, rgba(255,45,111,0.05), transparent 60%),
+    radial-gradient(900px 500px at 50% 40%, rgba(var(--accent-rgb),0.05), transparent 60%),
     repeating-linear-gradient(0deg, transparent 0 39px, rgba(255,255,255,0.02) 39px 40px),
     repeating-linear-gradient(90deg, transparent 0 39px, rgba(255,255,255,0.02) 39px 40px),
     var(--bg); }
@@ -1612,6 +1616,8 @@ function clockTime(ts) {
   return mode === "local" ? d.toTimeString().slice(0, 8) : d.toISOString().slice(11, 19);
 }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
+/* current theme accent, for map layers drawn by script (CSS uses var(--accent)) */
+function accentColor() { return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#39ff14"; }
 
 /* Allow-list HTML sanitizer for rich-text file bodies. Parsed in an inert
    document (nothing executes), then rebuilt keeping only formatting tags. */
@@ -1989,30 +1995,6 @@ const Backend = (function () {
       await db.collection(COL.roles).doc(uid).delete();
     },
 
-    /* ---- one-time migration of the old data/*.json files (admin only) ---- */
-    async importLegacy(json) {
-      requireAdmin();
-      const ops = [];
-      let kind;
-      if (Array.isArray(json) && json.some((x) => x && (x.type === "folder" || x.type === "file"))) {
-        kind = "files";
-        json.forEach((n) => { if (n && n.id) ops.push({ col: COL.files, id: String(n.id), data: payload(Object.assign({}, n, n.type === "file" ? { body: sanitizeHtml(n.body) } : {})) }); });
-      } else if (Array.isArray(json)) {
-        kind = "dossier";
-        json.forEach((p) => {
-          if (!p || !p.id || !p.name) return;
-          const d = payload(Object.assign({}, p, { photo: safeImgSrc(p.photo) }));
-          d.confidential = p.confidential !== false;
-          ops.push({ col: COL.dossier, id: String(p.id), data: d });
-        });
-      } else if (json && typeof json === "object") {
-        kind = "sitrep";
-        Object.keys(json).forEach((iso3) => { if (/^[A-Z]{3}$/.test(iso3) && json[iso3] && typeof json[iso3] === "object") ops.push({ col: COL.sitrep, id: iso3, data: payload(json[iso3]) }); });
-      }
-      if (!ops.length) throw new Error("Nothing importable found in that file.");
-      await commit(ops);
-      return { kind, count: ops.length };
-    }
   };
 })();
 
@@ -3389,7 +3371,7 @@ function normalizeProfile(p) {
     return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
   }
   function readTmColors() {
-    return { out: cssVar("--out") || "#ff3b3b", deg: cssVar("--deg") || "#f5a623", accent: cssVar("--accent") || "#ff2d6f",
+    return { out: cssVar("--out") || "#ff3b3b", deg: cssVar("--deg") || "#f5a623", accent: cssVar("--accent") || "#39ff14",
       glow: !document.documentElement.classList.contains("perf-mode") };
   }
   function tmColor(o) {
@@ -5117,7 +5099,7 @@ function normalizeProfile(p) {
       if (!found.length) { pinPending = false; return 0; }
       const layers = [];
       found.forEach(({ ll, label, display }) => {
-        layers.push(L.circle(ll, { radius: 1200, color: "#ff2d6f", weight: 1.5, fillColor: "#ff2d6f", fillOpacity: 0.10 }));
+        layers.push(L.circle(ll, { radius: 1200, color: accentColor(), weight: 1.5, fillColor: accentColor(), fillOpacity: 0.10 }));
         layers.push(dossierPinMarker(ll)
           .bindPopup(`<div class="rp-name">${escHtml(label || "SUBJECT")}</div><div class="rp-meta">${escHtml((display || "").slice(0, 60))}</div>`, { className: "region-popup", closeButton: false }));
       });
@@ -5204,7 +5186,7 @@ function normalizeProfile(p) {
       const ll = L.latLng(geo.lat, geo.lng);
       if (window.__pinLayer) map.removeLayer(window.__pinLayer);
       window.__pinLayer = L.layerGroup([
-        L.circle(ll, { radius: 1200, color: "#ff2d6f", weight: 1.5, fillColor: "#ff2d6f", fillOpacity: 0.10 }),
+        L.circle(ll, { radius: 1200, color: accentColor(), weight: 1.5, fillColor: accentColor(), fillOpacity: 0.10 }),
         dossierPinMarker(ll)
           .bindPopup(`<div class="rp-name">${escHtml(label || "SUBJECT")}</div><div class="rp-meta">${escHtml((geo.display || query).slice(0, 60))}</div>`, { className: "region-popup", closeButton: false })
       ]).addTo(map);
@@ -6161,7 +6143,7 @@ function normalizeProfile(p) {
     });
     edges().forEach((e) => {
       const A = pos[e.a], B = pos[e.b]; if (!A || !B) return;
-      h += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="rgba(255,45,111,0.42)" stroke-width="1.5" />`;
+      h += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" style="stroke: rgba(var(--accent-rgb), 0.42)" stroke-width="1.5" />`;
       const mx = A.x + (B.x - A.x) * 0.34, my = A.y + (B.y - A.y) * 0.34;
       if (e.type) h += `<text class="wv-edge-label" x="${mx}" y="${my - 4}" text-anchor="middle">${escHtml(e.type.toUpperCase())}</text>`;
     });
@@ -6230,16 +6212,17 @@ function normalizeProfile(p) {
 (function () {
   const KEY = "soc_settings";
   const DEFAULTS = {
-    theme: "dark", accent: "magenta", clock: "zulu",
+    theme: "dark", accent: "green", clock: "zulu",
     tickerVisible: true, tickerSources: { AZURE: true, M365: true, SOLARWINDS: true, DOWNDETECTOR: true }, tickerIssuesOnly: false, tickerSpeed: 3,
     radarMode: "sweep", sweepSpeed: 0.7, pingSpeed: 160, refreshSec: 30, reduceMotion: false, perfMode: false,
     feeds: { AZURE: true, M365: true, SOLARWINDS: true, CISA: true, GROUP: true, CVE: false, C2: false, IOC: false, URL: false, RANSOM: false, TOR: false, AIR: false }
   };
+  /* [accent, accent-dim, accent-glow, accent-rgb] — green (cyber green) is the default */
   const ACCENTS = {
-    magenta: ["#ff2d6f", "#7a1538", "rgba(255,45,111,0.45)"],
-    cyan:    ["#00e5ff", "#0a6b78", "rgba(0,229,255,0.45)"],
-    green:   ["#39ff14", "#1a7a0d", "rgba(57,255,20,0.40)"],
-    amber:   ["#ffae00", "#7a5300", "rgba(255,174,0,0.45)"]
+    green:   ["#39ff14", "#1a7a0d", "rgba(57,255,20,0.40)",  "57, 255, 20"],
+    cyan:    ["#00e5ff", "#0a6b78", "rgba(0,229,255,0.45)",  "0, 229, 255"],
+    magenta: ["#ff2d6f", "#7a1538", "rgba(255,45,111,0.45)", "255, 45, 111"],
+    amber:   ["#ffae00", "#7a5300", "rgba(255,174,0,0.45)",  "255, 174, 0"]
   };
   let state = load();
   function load() {
@@ -6247,6 +6230,9 @@ function normalizeProfile(p) {
       const stored = JSON.parse(localStorage.getItem(KEY)) || {};
       const s = Object.assign({}, DEFAULTS, stored);
       delete s.radar;                                            // retired key (superseded by radarMode)
+      // older builds saved every setting, so a stored accent may just be the old
+      // magenta default: only an accent the user picked overrides cyber green
+      if (!stored.accentPicked) s.accent = DEFAULTS.accent;
       if (!s.radarMode) s.radarMode = DEFAULTS.radarMode;
       s.feeds = Object.assign({}, DEFAULTS.feeds, s.feeds || {}); // deep-merge feed flags
       s.tickerSources = Object.assign({}, DEFAULTS.tickerSources, s.tickerSources || {}); // deep-merge ticker source flags
@@ -6271,7 +6257,18 @@ function normalizeProfile(p) {
   function tickerDuration() { return (74 - state.tickerSpeed * 11) + "s"; }
 
   function applyTheme() { document.documentElement.dataset.theme = state.theme; if (window.Sitrep && window.Sitrep.setBasemap) window.Sitrep.setBasemap(state.theme); }
-  function applyAccent() { setTimeout(() => { if (window.Sitrep && window.Sitrep.repaintPins) window.Sitrep.repaintPins(); }, 0); const a = ACCENTS[state.accent] || ACCENTS.magenta; const s = document.documentElement.style; s.setProperty("--accent", a[0]); s.setProperty("--accent-dim", a[1]); s.setProperty("--accent-glow", a[2]); }
+  function applyAccent() { setTimeout(() => { if (window.Sitrep && window.Sitrep.repaintPins) window.Sitrep.repaintPins(); }, 0); const a = ACCENTS[state.accent] || ACCENTS.green; const s = document.documentElement.style; s.setProperty("--accent", a[0]); s.setProperty("--accent-dim", a[1]); s.setProperty("--accent-glow", a[2]); s.setProperty("--accent-rgb", a[3]); tintCursors(a[0]); }
+  /* SVG cursors can't use CSS variables, so re-emit those rules in the current accent */
+  let cursorCss = null;
+  function tintCursors(hex) {
+    if (cursorCss === null) {
+      const main = document.querySelector("head style");
+      cursorCss = main ? [...main.textContent.matchAll(/[^{}]+\{\s*cursor: url\("data:image\/svg\+xml[^}]*\}/g)].map((m) => m[0]).join("\n") : "";
+    }
+    let el = document.getElementById("accent-cursors");
+    if (!el) { el = document.createElement("style"); el.id = "accent-cursors"; document.head.appendChild(el); }
+    el.textContent = cursorCss.split("%2339ff14").join("%23" + String(hex).replace(/^#/, ""));
+  }
   function applyTicker() { document.documentElement.classList.toggle("no-ticker", !state.tickerVisible); document.documentElement.style.setProperty("--ticker-dur", tickerDuration()); if (window.Ticker) window.Ticker.refresh(); if (window.Sitrep) window.Sitrep.onShow(); }
   function applyRadar() {
     if (!window.Sitrep) return;
@@ -6324,7 +6321,7 @@ function normalizeProfile(p) {
   function swatches() { return `<div class="swatches" data-swatch>${Object.keys(ACCENTS).map(n => `<span class="swatch ${state.accent === n ? "on" : ""}" data-accent="${n}" style="background:${ACCENTS[n][0]};color:${ACCENTS[n][0]}"></span>`).join("")}</div>`; }
   function fmtDuration(v) { v = +v; if (v < 60) return v + "s"; const m = Math.floor(v / 60), s = v % 60; return s ? m + "m " + s + "s" : m + "m"; }
 
-  /* ---- backend-facing sections: proxy URL, account, roles, legacy import ---- */
+  /* ---- backend-facing sections: proxy URL, account, roles ---- */
   const workerOverride = () => { try { return localStorage.getItem("soc_worker_url") || ""; } catch (e) { return ""; } };
   let rolesUnsub = null;
   function wireBackendSections(wrap) {
@@ -6364,20 +6361,6 @@ function normalizeProfile(p) {
         });
       });
     }
-    const imp = q("#set-import");
-    if (imp) {
-      const file = q("#set-import-file"), msg = q("#set-import-msg");
-      imp.addEventListener("click", () => file.click());
-      file.addEventListener("change", async () => {
-        const f = file.files[0]; file.value = "";
-        if (!f) return;
-        msg.classList.remove("bad"); msg.textContent = "Importing " + f.name + "\u2026";
-        try {
-          const res = await Backend.importLegacy(JSON.parse(await f.text()));
-          msg.textContent = "\u2713 Imported " + res.count + " " + res.kind + " record(s) from " + f.name + ".";
-        } catch (e) { msg.classList.add("bad"); msg.textContent = "\u2715 " + (e.message || "Import failed."); }
-      });
-    }
   }
 
   function render() {
@@ -6390,7 +6373,7 @@ function normalizeProfile(p) {
        <div class="settings-sub">CONSOLE PREFERENCES ARE SAVED TO THIS DEVICE \u00B7 DATA LIVES IN FIREBASE</div>
        <div class="set-section"><h3>APPEARANCE</h3>
          ${row("Theme", "Dark tactical or light operations mode \u2014 also swaps the map basemap", segmented("theme", [{v:"dark",l:"DARK"},{v:"light",l:"LIGHT"}]))}
-         ${row("Accent color", "Primary highlight across the console", swatches())}
+         ${row("Accent color", "Colours highlights, panel and section borders, glows, the radar and map cursors across every tab", swatches())}
        </div>
        <div class="set-section"><h3>STATUS TICKER</h3>
          ${row("Show ticker", "Scrolling status bar beneath the navigation", toggle("tickerVisible"))}
@@ -6449,10 +6432,6 @@ function normalizeProfile(p) {
        ${admin ? `<div class="set-section"><h3>ACCESS CONTROL</h3>
          <div class="set-desc" style="margin:-4px 0 14px">Accounts in <b>soc_roles</b>. New sign-ins appear as PENDING until you assign a role. Admins can add, edit and delete; viewers can read (never confidential dossier files).</div>
          <div id="set-roles" class="set-roles"><div class="set-msg">loading\u2026</div></div>
-       </div>
-       <div class="set-section"><h3>IMPORT LEGACY DATA</h3>
-         ${row("Import a JSON file", "One-time migration of an old soc_dossier.json, soc_files.json or soc_sitrep.json into Firestore. Imported dossier files are marked confidential.", `<button class="btn-ghost" id="set-import">CHOOSE FILE</button><input type="file" id="set-import-file" accept="application/json,.json" hidden />`)}
-         <div class="set-msg" id="set-import-msg"></div>
        </div>` : ""}
        <div class="set-section"><h3>DEVICE</h3>
          ${row("Reset to defaults", "Restore all console settings on this device", `<button class="btn-ghost set-reset" id="set-reset">RESET</button>`)}
@@ -6492,6 +6471,7 @@ function normalizeProfile(p) {
     const sw = wrap.querySelector("[data-swatch]");
     if (sw) sw.querySelectorAll(".swatch").forEach(s => s.addEventListener("click", () => {
       sw.querySelectorAll(".swatch").forEach(x => x.classList.remove("on")); s.classList.add("on");
+      state.accentPicked = true;
       set("accent", s.dataset.accent);
     }));
     const rb = wrap.querySelector("#set-reset");

@@ -26,7 +26,6 @@ troubleshooting are in [`instructions.html`](instructions.html).**
 4. Deploy `worker/` as the Worker `proxy-cybersoc` with Cloudflare Workers Builds (import this GitHub repo,
    root directory `worker`), then set `WORKER_URL` in `index.html` or paste it into
    SETTINGS → Feed proxy.
-5. Optional: SETTINGS → Import legacy data to load the files in `legacy-data/`.
 
 ## Layout
 
@@ -38,4 +37,3 @@ troubleshooting are in [`instructions.html`](instructions.html).**
 | `firestore.rules`, `firebase.json`, `.firebaserc` | Optional: only for deploying with the Firebase CLI; the app never reads them |
 | `worker/` | Cloudflare Worker (feed proxy) |
 | `assets/` | Favicon, manifest, placeholder silhouettes |
-| `legacy-data/` | Old JSON data, for one-time import only — do not host |
